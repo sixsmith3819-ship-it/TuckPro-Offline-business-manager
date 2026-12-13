@@ -1,18 +1,23 @@
 package com.tuckpro.data
 
 import com.tuckpro.data.local.database.daos.CategoryDao
+import com.tuckpro.data.local.database.daos.ExpenseDao
 import com.tuckpro.data.local.database.daos.ProductDao
 import com.tuckpro.data.local.database.daos.SaleDao
 import com.tuckpro.data.local.database.daos.SupplierDao
 import com.tuckpro.data.local.database.daos.UserDao
 import com.tuckpro.domain.repository.CategoryRepository
+import com.tuckpro.domain.repository.ExpenseRepository
 import com.tuckpro.domain.repository.ICategoryRepository
+import com.tuckpro.domain.repository.IExpenseRepository
 import com.tuckpro.domain.repository.IProductRepository
+import com.tuckpro.domain.repository.ISalesRepository
 import com.tuckpro.domain.repository.ISaleRepository
 import com.tuckpro.domain.repository.ISupplierRepository
 import com.tuckpro.domain.repository.IUserRepository
 import com.tuckpro.domain.repository.ProductRepository
 import com.tuckpro.domain.repository.SaleRepository
+import com.tuckpro.domain.repository.SalesRepository
 import com.tuckpro.domain.repository.SupplierRepository
 import com.tuckpro.domain.repository.UserRepository
 import dagger.Module
@@ -57,5 +62,17 @@ object RepositoryModule {
     @Singleton
     fun provideSupplierRepository(supplierDao: SupplierDao): ISupplierRepository {
         return SupplierRepository(supplierDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideExpenseRepository(expenseDao: ExpenseDao): IExpenseRepository {
+        return ExpenseRepository(expenseDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideSalesRepository(saleDao: SaleDao): ISalesRepository {
+        return SalesRepository(saleDao)
     }
 }

@@ -30,6 +30,13 @@ import com.tuckpro.domain.usecase.sales.GetSalesHistoryUseCase
 import com.tuckpro.domain.usecase.supplier.CreateSupplierUseCase
 import com.tuckpro.domain.usecase.supplier.DeactivateSupplierUseCase
 import com.tuckpro.domain.usecase.supplier.UpdateSupplierUseCase
+import com.tuckpro.domain.usecase.expenses.CreateExpenseUseCase
+import com.tuckpro.domain.usecase.expenses.UpdateExpenseUseCase
+import com.tuckpro.domain.usecase.expenses.GetExpensesUseCase
+import com.tuckpro.domain.usecase.expenses.DeleteExpenseUseCase
+import com.tuckpro.domain.usecase.financial.CalculateFinancialsUseCase
+import com.tuckpro.domain.repository.IExpenseRepository
+import com.tuckpro.domain.repository.ISalesRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -237,5 +244,52 @@ object UseCaseModule {
         purchaseDao: PurchaseDao
     ): GetPurchaseHistoryUseCase {
         return GetPurchaseHistoryUseCase(purchaseDao)
+    }
+    
+    // Expense Management Use Cases
+    
+    @Provides
+    @Singleton
+    fun provideCreateExpenseUseCase(
+        expenseRepository: IExpenseRepository
+    ): CreateExpenseUseCase {
+        return CreateExpenseUseCase(expenseRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideUpdateExpenseUseCase(
+        expenseRepository: IExpenseRepository
+    ): UpdateExpenseUseCase {
+        return UpdateExpenseUseCase(expenseRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideGetExpensesUseCase(
+        expenseRepository: IExpenseRepository
+    ): GetExpensesUseCase {
+        return GetExpensesUseCase(expenseRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideDeleteExpenseUseCase(
+        expenseRepository: IExpenseRepository
+    ): DeleteExpenseUseCase {
+        return DeleteExpenseUseCase(expenseRepository)
+    }
+    
+    // Financial Calculations Use Case
+    
+    @Provides
+    @Singleton
+    fun provideCalculateFinancialsUseCase(
+        saleDao: SaleDao,
+        purchaseDao: PurchaseDao,
+        expenseRepository: IExpenseRepository,
+        productRepository: IProductRepository
+    ): CalculateFinancialsUseCase {
+        return CalculateFinancialsUseCase(saleDao, purchaseDao, expenseRepository, productRepository)
     }
 }
