@@ -1,6 +1,7 @@
 package com.tuckpro.domain
 
 import android.content.Context
+import com.tuckpro.data.local.database.daos.SaleDao
 import com.tuckpro.data.local.database.daos.StockMovementDao
 import com.tuckpro.data.local.datastore.SessionManager
 import com.tuckpro.domain.repository.ICategoryRepository
@@ -17,6 +18,10 @@ import com.tuckpro.domain.usecase.product.AdjustStockUseCase
 import com.tuckpro.domain.usecase.product.CreateProductUseCase
 import com.tuckpro.domain.usecase.product.DeactivateProductUseCase
 import com.tuckpro.domain.usecase.product.UpdateProductUseCase
+import com.tuckpro.domain.usecase.sales.CompleteSaleUseCase
+import com.tuckpro.domain.usecase.sales.ReverseSaleUseCase
+import com.tuckpro.domain.usecase.sales.ValidateCartUseCase
+import com.tuckpro.domain.usecase.sales.GetSalesHistoryUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -130,5 +135,43 @@ object UseCaseModule {
         stockMovementDao: StockMovementDao
     ): GetProductStockHistoryUseCase {
         return GetProductStockHistoryUseCase(stockMovementDao)
+    }
+    
+    // Sales Use Cases
+    
+    @Provides
+    @Singleton
+    fun provideValidateCartUseCase(
+        productRepository: IProductRepository
+    ): ValidateCartUseCase {
+        return ValidateCartUseCase(productRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideCompleteSaleUseCase(
+        productRepository: IProductRepository,
+        saleDao: SaleDao,
+        stockMovementDao: StockMovementDao
+    ): CompleteSaleUseCase {
+        return CompleteSaleUseCase(productRepository, saleDao, stockMovementDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideReverseSaleUseCase(
+        productRepository: IProductRepository,
+        saleDao: SaleDao,
+        stockMovementDao: StockMovementDao
+    ): ReverseSaleUseCase {
+        return ReverseSaleUseCase(productRepository, saleDao, stockMovementDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideGetSalesHistoryUseCase(
+        saleDao: SaleDao
+    ): GetSalesHistoryUseCase {
+        return GetSalesHistoryUseCase(saleDao)
     }
 }

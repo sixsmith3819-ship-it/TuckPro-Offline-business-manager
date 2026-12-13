@@ -72,6 +72,18 @@ interface SaleDao {
     @Query("SELECT SUM(quantity) FROM sale_items WHERE saleId IN (SELECT id FROM sales WHERE createdAt >= :startDate AND createdAt < :endDate)")
     suspend fun getTotalItemsSold(startDate: Long, endDate: Long): Int?
     
+    @Query("SELECT * FROM sales ORDER BY createdAt DESC")
+    fun getAllSalesFlow(): Flow<List<SaleEntity>>
+    
+    @Query("SELECT * FROM sales WHERE status = 'COMPLETED' ORDER BY createdAt DESC")
+    fun getCompletedSalesFlow(): Flow<List<SaleEntity>>
+    
+    @Query("SELECT * FROM sales WHERE status = 'REVERSED' ORDER BY createdAt DESC")
+    suspend fun getReversedSales(): List<SaleEntity>
+    
+    @Query("SELECT * FROM sales WHERE paymentMethod = :method ORDER BY createdAt DESC")
+    suspend fun getSalesByPaymentMethod(method: String): List<SaleEntity>
+    
     // Transaction for atomic insertion of sale and items
     @Transaction
     suspend fun insertSaleWithItems(sale: SaleEntity, items: List<SaleItemEntity>): Long {
