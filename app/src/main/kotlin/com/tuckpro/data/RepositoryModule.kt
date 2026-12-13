@@ -1,0 +1,43 @@
+package com.tuckpro.data
+
+import com.tuckpro.data.local.database.daos.ProductDao
+import com.tuckpro.data.local.database.daos.SaleDao
+import com.tuckpro.data.local.database.daos.UserDao
+import com.tuckpro.domain.repository.IProductRepository
+import com.tuckpro.domain.repository.ISaleRepository
+import com.tuckpro.domain.repository.IUserRepository
+import com.tuckpro.domain.repository.ProductRepository
+import com.tuckpro.domain.repository.SaleRepository
+import com.tuckpro.domain.repository.UserRepository
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+/**
+ * Hilt Module for repository dependency injection
+ * Provides repository instances to the application
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+object RepositoryModule {
+    
+    @Provides
+    @Singleton
+    fun provideUserRepository(userDao: UserDao): IUserRepository {
+        return UserRepository(userDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideProductRepository(productDao: ProductDao): IProductRepository {
+        return ProductRepository(productDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideSaleRepository(saleDao: SaleDao): ISaleRepository {
+        return SaleRepository(saleDao)
+    }
+}

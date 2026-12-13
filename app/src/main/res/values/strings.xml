@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TuckPro</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+
+    <!-- Navigation -->
+    <string name="dashboard">Dashboard</string>
+    <string name="pos">POS</string>
+    <string name="inventory">Inventory</string>
+    <string name="purchases">Purchases</string>
+    <string name="reports">Reports</string>
+    <string name="settings">Settings</string>
+
+    <!-- Auth -->
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="username">Username</string>
+    <string name="pin">PIN</string>
+    <string name="invalid_credentials">Invalid username or PIN</string>
+
+    <!-- Dashboard -->
+    <string name="todays_sales">Today\'s Sales</string>
+    <string name="profit">Profit</string>
+    <string name="in_stock">In Stock</string>
+    <string name="low_stock">Low Stock</string>
+    <string name="recent_transactions">Recent Transactions</string>
+
+    <!-- POS -->
+    <string name="point_of_sale">Point of Sale</string>
+    <string name="search_products">Search products...</string>
+    <string name="cart">Cart</string>
+    <string name="cart_empty">Cart is empty</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="total">Total</string>
+    <string name="complete_sale">Complete Sale</string>
+
+    <!-- Inventory -->
+    <string name="inventory_management">Inventory Management</string>
+    <string name="product_name">Product Name</string>
+    <string name="quantity">Quantity</string>
+    <string name="unit_price">Unit Price</string>
+
+    <!-- Purchases -->
+    <string name="stock_purchases">Stock Purchases</string>
+    <string name="new_purchase">New Purchase</string>
+    <string name="supplier">Supplier</string>
+    <string name="purchase_date">Purchase Date</string>
+
+    <!-- Reports -->
+    <string name="sales_reports">Sales Reports</string>
+    <string name="financial_reports">Financial Reports</string>
+    <string name="inventory_reports">Inventory Reports</string>
+    <string name="daily_sales_report">Daily Sales Report</string>
+    <string name="weekly_sales_report">Weekly Sales Report</string>
+    <string name="monthly_sales_report">Monthly Sales Report</string>
+
+    <!-- Settings -->
+    <string name="business_information">Business Information</string>
+    <string name="business_name">Business Name</string>
+    <string name="business_phone">Business Phone</string>
+    <string name="user_management">User Management</string>
+    <string name="data_management">Data Management</string>
+    <string name="backup_data">Backup Data</string>
+    <string name="restore_data">Restore Data</string>
+</resources>

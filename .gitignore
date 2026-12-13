@@ -1,0 +1,96 @@
+# Gradle files
+.gradle/
+build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jar
+*.rar
+*.zip
+*.7z
+
+# Android Studio
+.idea/
+.gradle
+local.properties
+*.iml
+*.iws
+*.ipr
+.DS_Store
+out/
+
+# Build outputs
+bin/
+gen/
+
+# IDE specific files
+*.swp
+*.swo
+*~
+.vscode/
+
+# Java
+*.class
+
+# Log files
+*.log
+
+# Generated files
+.settings/
+.classpath
+.project
+
+# Room database
+*.db
+*.db-shm
+*.db-wal
+
+# DataStore
+*.preferences_pb
+
+# Test files
+.coverage
+.pytest_cache/
+htmlcov/
+
+# OS files
+Thumbs.db
+.DS_Store
+ehthumbs.db
+
+# External native build
+.externalNativeBuild
+.cxx/
+cmake-build-*/
+
+# Android Profiler
+captures/
+profiler-results/
+
+# Lint results
+lint-results.txt
+
+# Firebase
+google-services.json
+
+# Signing
+*.keystore
+*.jks
+signing.properties
+
+# Local development
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.orig
+*.rej
+*.patch
+*.bak
+*.tmp
+
+# Keep gradle wrapper
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
