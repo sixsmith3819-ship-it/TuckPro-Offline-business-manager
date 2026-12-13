@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 
 /**
  * Supplier Entity
- * Represents suppliers for stock purchases
+ * Represents suppliers for purchasing stock
  */
 @Entity(
     tableName = "suppliers",
@@ -19,10 +19,11 @@ data class SupplierEntity(
     val id: Long = 0,
     
     val name: String,
-    val contactPerson: String? = null,
-    val phone: String? = null,
-    val email: String? = null,
+    val phoneNumber: String? = null,
     val address: String? = null,
+    val notes: String? = null,
+    
     val isActive: Boolean = true,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis()
 )

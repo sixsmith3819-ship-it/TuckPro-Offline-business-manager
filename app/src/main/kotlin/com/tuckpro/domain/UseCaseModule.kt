@@ -1,11 +1,13 @@
 package com.tuckpro.domain
 
 import android.content.Context
+import com.tuckpro.data.local.database.daos.PurchaseDao
 import com.tuckpro.data.local.database.daos.SaleDao
 import com.tuckpro.data.local.database.daos.StockMovementDao
 import com.tuckpro.data.local.datastore.SessionManager
 import com.tuckpro.domain.repository.ICategoryRepository
 import com.tuckpro.domain.repository.IProductRepository
+import com.tuckpro.domain.repository.ISupplierRepository
 import com.tuckpro.domain.repository.IUserRepository
 import com.tuckpro.domain.usecase.auth.ChangePinUseCase
 import com.tuckpro.domain.usecase.auth.CreateEmployeeUseCase
@@ -18,10 +20,16 @@ import com.tuckpro.domain.usecase.product.AdjustStockUseCase
 import com.tuckpro.domain.usecase.product.CreateProductUseCase
 import com.tuckpro.domain.usecase.product.DeactivateProductUseCase
 import com.tuckpro.domain.usecase.product.UpdateProductUseCase
+import com.tuckpro.domain.usecase.purchase.CompletePurchaseUseCase
+import com.tuckpro.domain.usecase.purchase.GetPurchaseHistoryUseCase
+import com.tuckpro.domain.usecase.purchase.ReversePurchaseUseCase
 import com.tuckpro.domain.usecase.sales.CompleteSaleUseCase
 import com.tuckpro.domain.usecase.sales.ReverseSaleUseCase
 import com.tuckpro.domain.usecase.sales.ValidateCartUseCase
 import com.tuckpro.domain.usecase.sales.GetSalesHistoryUseCase
+import com.tuckpro.domain.usecase.supplier.CreateSupplierUseCase
+import com.tuckpro.domain.usecase.supplier.DeactivateSupplierUseCase
+import com.tuckpro.domain.usecase.supplier.UpdateSupplierUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -173,5 +181,61 @@ object UseCaseModule {
         saleDao: SaleDao
     ): GetSalesHistoryUseCase {
         return GetSalesHistoryUseCase(saleDao)
+    }
+    
+    // Supplier Use Cases
+    
+    @Provides
+    @Singleton
+    fun provideCreateSupplierUseCase(
+        supplierRepository: ISupplierRepository
+    ): CreateSupplierUseCase {
+        return CreateSupplierUseCase(supplierRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideUpdateSupplierUseCase(
+        supplierRepository: ISupplierRepository
+    ): UpdateSupplierUseCase {
+        return UpdateSupplierUseCase(supplierRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideDeactivateSupplierUseCase(
+        supplierRepository: ISupplierRepository
+    ): DeactivateSupplierUseCase {
+        return DeactivateSupplierUseCase(supplierRepository)
+    }
+    
+    // Purchase Use Cases
+    
+    @Provides
+    @Singleton
+    fun provideCompletePurchaseUseCase(
+        productRepository: IProductRepository,
+        purchaseDao: PurchaseDao,
+        stockMovementDao: StockMovementDao
+    ): CompletePurchaseUseCase {
+        return CompletePurchaseUseCase(productRepository, purchaseDao, stockMovementDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideReversePurchaseUseCase(
+        productRepository: IProductRepository,
+        purchaseDao: PurchaseDao,
+        stockMovementDao: StockMovementDao
+    ): ReversePurchaseUseCase {
+        return ReversePurchaseUseCase(productRepository, purchaseDao, stockMovementDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideGetPurchaseHistoryUseCase(
+        purchaseDao: PurchaseDao
+    ): GetPurchaseHistoryUseCase {
+        return GetPurchaseHistoryUseCase(purchaseDao)
     }
 }
