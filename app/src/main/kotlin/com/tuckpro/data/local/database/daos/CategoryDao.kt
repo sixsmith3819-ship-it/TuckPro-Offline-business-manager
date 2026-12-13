@@ -28,6 +28,9 @@ interface CategoryDao {
     @Query("SELECT * FROM categories WHERE id = :categoryId")
     suspend fun getCategoryById(categoryId: Long): CategoryEntity?
     
+    @Query("SELECT * FROM categories WHERE id = :categoryId")
+    fun getCategoryByIdFlow(categoryId: Long): Flow<CategoryEntity?>
+    
     @Query("SELECT * FROM categories ORDER BY name ASC")
     suspend fun getAllCategories(): List<CategoryEntity>
     

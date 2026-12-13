@@ -1,8 +1,11 @@
 package com.tuckpro.data
 
+import com.tuckpro.data.local.database.daos.CategoryDao
 import com.tuckpro.data.local.database.daos.ProductDao
 import com.tuckpro.data.local.database.daos.SaleDao
 import com.tuckpro.data.local.database.daos.UserDao
+import com.tuckpro.domain.repository.CategoryRepository
+import com.tuckpro.domain.repository.ICategoryRepository
 import com.tuckpro.domain.repository.IProductRepository
 import com.tuckpro.domain.repository.ISaleRepository
 import com.tuckpro.domain.repository.IUserRepository
@@ -39,5 +42,11 @@ object RepositoryModule {
     @Singleton
     fun provideSaleRepository(saleDao: SaleDao): ISaleRepository {
         return SaleRepository(saleDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideCategoryRepository(categoryDao: CategoryDao): ICategoryRepository {
+        return CategoryRepository(categoryDao)
     }
 }

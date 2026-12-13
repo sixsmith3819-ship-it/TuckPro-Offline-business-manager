@@ -1,13 +1,22 @@
 package com.tuckpro.domain
 
 import android.content.Context
+import com.tuckpro.data.local.database.daos.StockMovementDao
 import com.tuckpro.data.local.datastore.SessionManager
+import com.tuckpro.domain.repository.ICategoryRepository
+import com.tuckpro.domain.repository.IProductRepository
 import com.tuckpro.domain.repository.IUserRepository
 import com.tuckpro.domain.usecase.auth.ChangePinUseCase
 import com.tuckpro.domain.usecase.auth.CreateEmployeeUseCase
 import com.tuckpro.domain.usecase.auth.CreateOwnerUseCase
 import com.tuckpro.domain.usecase.auth.LoginUseCase
 import com.tuckpro.domain.usecase.auth.LogoutUseCase
+import com.tuckpro.domain.usecase.inventory.GetProductsUseCase
+import com.tuckpro.domain.usecase.inventory.GetProductStockHistoryUseCase
+import com.tuckpro.domain.usecase.product.AdjustStockUseCase
+import com.tuckpro.domain.usecase.product.CreateProductUseCase
+import com.tuckpro.domain.usecase.product.DeactivateProductUseCase
+import com.tuckpro.domain.usecase.product.UpdateProductUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -70,5 +79,56 @@ object UseCaseModule {
         userRepository: IUserRepository
     ): ChangePinUseCase {
         return ChangePinUseCase(userRepository)
+    }
+    
+    // Product Management Use Cases
+    
+    @Provides
+    @Singleton
+    fun provideCreateProductUseCase(
+        productRepository: IProductRepository
+    ): CreateProductUseCase {
+        return CreateProductUseCase(productRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideUpdateProductUseCase(
+        productRepository: IProductRepository
+    ): UpdateProductUseCase {
+        return UpdateProductUseCase(productRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideDeactivateProductUseCase(
+        productRepository: IProductRepository
+    ): DeactivateProductUseCase {
+        return DeactivateProductUseCase(productRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideAdjustStockUseCase(
+        productRepository: IProductRepository,
+        stockMovementDao: StockMovementDao
+    ): AdjustStockUseCase {
+        return AdjustStockUseCase(productRepository, stockMovementDao)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideGetProductsUseCase(
+        productRepository: IProductRepository
+    ): GetProductsUseCase {
+        return GetProductsUseCase(productRepository)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideGetProductStockHistoryUseCase(
+        stockMovementDao: StockMovementDao
+    ): GetProductStockHistoryUseCase {
+        return GetProductStockHistoryUseCase(stockMovementDao)
     }
 }
